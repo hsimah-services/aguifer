@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="agua-logo-title">
+  <title id="agua-logo-title">agua</title>
+  <defs>
+    <linearGradient id="agua-droplet-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FC3F7"/>
+      <stop offset="1" stop-color="#1565C0"/>
+    </linearGradient>
+  </defs>
+  <path
+    d="M32 3 C32 3 11 27 11 42 A21 21 0 0 0 53 42 C53 27 32 3 32 3 Z"
+    fill="url(#agua-droplet-gradient)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26.5 31 C22.5 31 22.5 33 22.5 36 L22.5 39 C22.5 41 21.5 42 19.5 42 C21.5 42 22.5 43 22.5 45 L22.5 48 C22.5 51 22.5 53 26.5 53"/>
+    <path d="M37.5 31 C41.5 31 41.5 33 41.5 36 L41.5 39 C41.5 41 42.5 42 44.5 42 C42.5 42 41.5 43 41.5 45 L41.5 48 C41.5 51 41.5 53 37.5 53"/>
+  </g>
+</svg>
