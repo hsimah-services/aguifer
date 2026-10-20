@@ -1,14 +1,13 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { parseArgs } from "node:util";
+import { describeRequirements, lookupImplementation } from "../core/implementation.ts";
 import { loadEntries, type LoadedEntry } from "../core/loader.ts";
 import { resolveRepositoryRoot } from "../core/repository.ts";
-import { isNativeImplementation, supportedLanguages } from "../schema/entry.ts";
+import { isNativeImplementation } from "../schema/entry.ts";
 
 export const showUsage = `agua show <id> [--lang <language>]
 
 Without --lang: metadata, available languages and the entry README.
-With --lang: that language's requirements and full source (docblock and @snippet tag included).`;
+With --lang: the full source (docblock and @snippet tag included) on stdout; the header goes to stderr.`;
 
 export function runShow(argumentList: string[]): number {
   const { values, positionals } = parseArgs({
@@ -44,9 +43,9 @@ function showEntry({ entry, readmeBody }: LoadedEntry): number {
   if (entry.aliases.length > 0) {
     console.log(`Aliases: ${entry.aliases.join(", ")}`);
   }
-  const requirements = Object.entries(entry.requires);
-  if (requirements.length > 0) {
-    console.log(`Requires: ${requirements.map(([name, range]) => `${name} ${range}`).join(", ")}`);
+  const requirements = describeRequirements(entry);
+  if (requirements !== "") {
+    console.log(`Requires: ${requirements}`);
   }
   console.log(entry.portableTo !== undefined ? `Portable to: ${entry.portableTo.join(", ")}` : "Portable: no");
 
@@ -65,31 +64,29 @@ function showEntry({ entry, readmeBody }: LoadedEntry): number {
   return 0;
 }
 
-function showImplementation({ entry, directory }: LoadedEntry, language: string): number {
-  const implementation = (entry.implementations as Record<string, (typeof entry.implementations)[keyof typeof entry.implementations]>)[language];
+function showImplementation(loaded: LoadedEntry, language: string): number {
+  const { entry } = loaded;
+  const lookup = lookupImplementation(loaded, language);
 
-  if (implementation === undefined) {
-    const availableLanguages = Object.keys(entry.implementations).join(", ");
-    const knownLanguage = (supportedLanguages as readonly string[]).includes(language);
-    console.error(`${entry.id} has no ${language} implementation. Available: ${availableLanguages}.`);
-    if (knownLanguage && entry.portableTo?.includes(language as (typeof supportedLanguages)[number])) {
+  if (lookup.kind === "missing") {
+    console.error(`${entry.id} has no ${language} implementation. Available: ${lookup.availableLanguages.join(", ")}.`);
+    if (lookup.portableButNotPorted) {
       console.error("It is portable to this language but not ported yet; see the propose-snippet skill.");
     }
     return 1;
   }
-
-  if (isNativeImplementation(implementation)) {
+  if (lookup.kind === "native") {
     console.log(`${entry.id}: ${language} has a native equivalent, so no snippet is provided.`);
-    console.log(implementation.native);
+    console.log(lookup.note);
     return 0;
   }
 
-  const requirements = Object.entries(entry.requires);
   // Header goes to stderr so stdout is pure source and can be redirected straight into a file.
-  console.error(`${entry.id} ${language}@${implementation.version} (conforms to contract ${implementation.conformsTo})`);
-  if (requirements.length > 0) {
-    console.error(`Requires: ${requirements.map(([name, range]) => `${name} ${range}`).join(", ")}`);
+  console.error(`${entry.id} ${language}@${lookup.implementation.version} (conforms to contract ${lookup.implementation.conformsTo})`);
+  const requirements = describeRequirements(entry);
+  if (requirements !== "") {
+    console.error(`Requires: ${requirements}`);
   }
-  process.stdout.write(readFileSync(path.join(directory, implementation.file), "utf8"));
+  process.stdout.write(lookup.source);
   return 0;
 }

@@ -1,10 +1,14 @@
+import { addUsage, runAdd } from "./commands/add.ts";
 import { buildUsage, runBuild } from "./commands/build.ts";
+import { outdatedUsage, runOutdated } from "./commands/outdated.ts";
 import { runSearch, searchUsage } from "./commands/search.ts";
 import { runShow, showUsage } from "./commands/show.ts";
 
 const commands: Record<string, { run: (argumentList: string[]) => number; usage: string }> = {
   search: { run: runSearch, usage: searchUsage },
   show: { run: runShow, usage: showUsage },
+  add: { run: runAdd, usage: addUsage },
+  outdated: { run: runOutdated, usage: outdatedUsage },
   build: { run: runBuild, usage: buildUsage },
 };
 

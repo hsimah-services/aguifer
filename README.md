@@ -17,6 +17,8 @@ aguifer holds code you paste *into* other code. Standalone runnable apps live in
 npm install && npm link        # once; Node >= 24
 agua search "omit keys from object"
 agua show collections/remove-by-key --lang typescript
+agua add collections/remove-by-key --lang typescript --to src/utils/
+agua outdated path/to/repo     # compare @snippet tags in a repo against the library
 agua build                     # validate entries, regenerate INDEX.md and schema/
 ```
 
@@ -36,5 +38,5 @@ Agents: read [`INDEX.md`](INDEX.md) (small enough to load whole) or use `agua se
 
 ## Status
 
-Built: `agua search | show | build`, both skills, two seed entries. Planned: `add`, `outdated`, `propose`, `test`,
+Built: `agua search | show | add | outdated | build`, both skills, two seed entries. Planned: `propose`, `test`,
 `ports`, and the Vite UI.

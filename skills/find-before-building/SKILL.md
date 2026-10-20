@@ -24,10 +24,10 @@ unrelated things.
    enough to load whole).
 2. **Read the entry.** `agua show <id>` for `useWhen`, `notFor`, `requires` and gotchas. If `notFor` matches your
    situation, or `requires` is not satisfied by the target codebase, it is not the right entry.
-3. **Take the implementation.** `agua show <id> --lang <language>` prints the source (stdout is pure source).
-   Copy it into the target codebase. Keep the full docblock and the `@snippet <id>@<version>` tag: the tag is how
+3. **Take the implementation.** `agua add <id> --lang <language> --to <path>` writes the source into the target
+   codebase (`agua show <id> --lang <language>` prints it; stdout is pure source). Keep the full docblock and the `@snippet <id>@<version>` tag: the tag is how
    copies are traced and checked for staleness. Adapt only what the target needs (imports, namespace).
-   Do not "improve" the logic in the copy; if you think it is wrong or incomplete, use `propose-snippet`.
+   Run `agua outdated <path>` in a repo to check its copies against the library. Do not "improve" the logic in the copy; if you think it is wrong or incomplete, use `propose-snippet`.
 4. **Entry exists, wrong language.** Do not silently transliterate. Say so, then either follow the entry's
    `native:` note if there is one, or write an idiomatic port that passes the entry's `vectors.json`, and offer it
    via `propose-snippet`.
