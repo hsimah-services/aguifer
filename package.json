@@ -1,0 +1,34 @@
+{
+  "name": "aguifer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reference library of reusable, solved code snippets for AI agents. CLI: agua.",
+  "type": "module",
+  "bin": {
+    "agua": "./cli/bin/agua.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "agua": "node cli/bin/agua.js",
+    "build": "node cli/bin/agua.js build",
+    "build:check": "node cli/bin/agua.js build --check",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "jsdom": "^26.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

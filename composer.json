@@ -1,0 +1,12 @@
+{
+  "name": "hsimah-services/aguifer",
+  "description": "Test tooling for the PHP implementations in aguifer. Not a package.",
+  "type": "project",
+  "license": "MIT",
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

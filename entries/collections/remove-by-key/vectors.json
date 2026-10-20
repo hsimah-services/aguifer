@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "entry": "collections/remove-by-key",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "name": "removes a single present key",
+      "since": "1.0.0",
+      "tags": ["basic"],
+      "input": { "collection": { "a": 1, "b": 2, "c": 3 }, "keys": ["b"] },
+      "expected": { "a": 1, "c": 3 }
+    },
+    {
+      "name": "removes several keys",
+      "since": "1.0.0",
+      "tags": ["basic"],
+      "input": { "collection": { "a": 1, "b": 2, "c": 3 }, "keys": ["a", "c"] },
+      "expected": { "b": 2 }
+    },
+    {
+      "name": "ignores keys that are absent",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "a": 1 }, "keys": ["missing"] },
+      "expected": { "a": 1 }
+    },
+    {
+      "name": "no keys returns an equal collection",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "a": 1, "b": 2 }, "keys": [] },
+      "expected": { "a": 1, "b": 2 }
+    },
+    {
+      "name": "empty collection stays empty",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": {}, "keys": ["a"] },
+      "expected": {}
+    },
+    {
+      "name": "removing every key yields an empty collection",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "a": 1, "b": 2 }, "keys": ["a", "b"] },
+      "expected": {}
+    },
+    {
+      "name": "duplicate keys in the list are harmless",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "a": 1, "b": 2 }, "keys": ["a", "a", "a"] },
+      "expected": { "b": 2 }
+    },
+    {
+      "name": "accepts a lazily produced single-pass iterable of keys",
+      "since": "1.0.0",
+      "tags": ["iterable"],
+      "input": { "collection": { "a": 1, "b": 2, "c": 3 }, "keys": { "$iterable": ["a", "c"] } },
+      "expected": { "b": 2 }
+    },
+    {
+      "name": "keeps null values",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "a": null, "b": 2 }, "keys": ["b"] },
+      "expected": { "a": null }
+    },
+    {
+      "name": "leaves nested values untouched",
+      "since": "1.0.0",
+      "tags": ["shallow"],
+      "input": { "collection": { "a": { "x": { "y": 1 } }, "b": 2 }, "keys": ["b"] },
+      "expected": { "a": { "x": { "y": 1 } } }
+    },
+    {
+      "name": "handles integer-like keys",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "1": "one", "2": "two", "x": "ex" }, "keys": ["1"] },
+      "expected": { "2": "two", "x": "ex" }
+    },
+    {
+      "name": "handles the empty-string key",
+      "since": "1.0.0",
+      "tags": ["edge"],
+      "input": { "collection": { "": "empty", "a": 1 }, "keys": [""] },
+      "expected": { "a": 1 }
+    },
+    {
+      "name": "removes an own __proto__ key",
+      "since": "1.0.0",
+      "tags": ["prototype-safety"],
+      "input": { "collection": { "__proto__": 1, "a": 2 }, "keys": ["__proto__"] },
+      "expected": { "a": 2 }
+    },
+    {
+      "name": "keeps an own __proto__ key as an ordinary entry",
+      "since": "1.0.0",
+      "tags": ["prototype-safety"],
+      "input": { "collection": { "__proto__": { "polluted": true }, "a": 1, "b": 2 }, "keys": ["b"] },
+      "expected": { "__proto__": { "polluted": true }, "a": 1 }
+    }
+  ]
+}
