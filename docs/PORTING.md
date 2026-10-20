@@ -5,8 +5,7 @@ For the periodic porting sweep (a local LLM agent). The agent itself is out of s
 ## What to port
 
 An entry with `portableTo` listing a language that has no `implementations.<language>` key is *missing*; a written
-implementation whose `conformsTo` is below the entry `version` is *stale*. (`agua ports` will list both; until it
-exists, read the frontmatter.) Entries with `portable: false` are never ported.
+implementation whose `conformsTo` is below the entry `version` is *stale*. `agua ports [--json]` lists both (add `--status current` to see the rest). Entries with `portable: false` are never ported.
 
 ## Rules
 
@@ -23,4 +22,4 @@ exists, read the frontmatter.) Entries with `portable: false` are never ported.
 
 ## Checks a port PR must pass
 
-`agua build --check` and the language's test job in CI.
+`agua build --check` and the language's test job in CI. Locally: `agua test <id> --lang <language>`.

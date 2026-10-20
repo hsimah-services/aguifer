@@ -19,6 +19,9 @@ agua search "omit keys from object"
 agua show collections/remove-by-key --lang typescript
 agua add collections/remove-by-key --lang typescript --to src/utils/
 agua outdated path/to/repo     # compare @snippet tags in a repo against the library
+agua propose strings/escape-html   # scaffold a new entry (on a branch)
+agua test collections/remove-by-key
+agua ports                     # porting work queue: missing and stale implementations
 agua build                     # validate entries, regenerate INDEX.md and schema/
 ```
 
@@ -31,6 +34,7 @@ Agents: read [`INDEX.md`](INDEX.md) (small enough to load whole) or use `agua se
 | --- | --- |
 | `entries/<category>/<slug>/` | one concept: README frontmatter, `vectors.json`, per-language code and tests |
 | `cli/` | the `agua` CLI (TypeScript, runs directly on Node >= 24) |
+| `runners/` | per-language test commands used by `agua test` |
 | `skills/` | agent skills: `find-before-building`, `propose-snippet` |
 | `schema/` | generated JSON Schemas for entry frontmatter and vectors |
 | `docs/` | [conventions](docs/CONVENTIONS.md) and the [porting contract](docs/PORTING.md) |
@@ -38,5 +42,5 @@ Agents: read [`INDEX.md`](INDEX.md) (small enough to load whole) or use `agua se
 
 ## Status
 
-Built: `agua search | show | add | outdated | build`, both skills, two seed entries. Planned: `propose`, `test`,
-`ports`, and the Vite UI.
+Built: every `agua` command (`search`, `show`, `add`, `outdated`, `propose`, `test`, `ports`, `build`), both skills,
+two seed entries. Planned: the Vite UI.

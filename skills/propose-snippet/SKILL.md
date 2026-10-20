@@ -23,7 +23,10 @@ change is a proposal for review. (The library is `aguifer` with a g, CLI `agua`,
 
 ## Making the proposal
 
-Work on a branch named `propose/<category>-<slug>` (create it from `main`) and follow `docs/CONVENTIONS.md`:
+Create a branch first: `git switch -c propose/<category>-<slug>`. Then scaffold with
+`agua propose <category>/<slug> [--lang typescript|php] [--not-portable]` (it refuses on `main`, and refuses
+near-duplicates unless you pass `--confirm-distinct` after reviewing them). Fill in every `TODO`; `agua build`
+rejects the entry until you do. Follow `docs/CONVENTIONS.md`:
 
 - `entries/<category>/<slug>/README.md` with the frontmatter, describing *when* to use it (docblocks describe the API
   and do not repeat this).
@@ -33,7 +36,5 @@ Work on a branch named `propose/<category>-<slug>` (create it from `main`) and f
 - Version bumps for changes: implementation `version`, plus entry `version` and `changelog` when the contract or
   vectors change. If the contract changes, other languages become stale; do not hand-edit them in the same PR.
 
-Then run `agua build` (must pass) and the tests for the languages you touched, and open a pull request. The PR
+Then run `agua build` (must pass) and `agua test <id>`, and open a pull request. The PR
 description lists: what it is, the near-duplicate check, versions bumped, and anything you are unsure about.
-
-> `agua propose` (scaffolding) does not exist yet; create the folder by hand following the conventions.

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { errorAt, warningAt, type Problem } from "./problem.ts";
 import type { LoadedEntry } from "./loader.ts";
+import { placeholderPrefix } from "./scaffold.ts";
 import { compareSemanticVersions, highestSemanticVersion } from "./version.ts";
 import { isNativeImplementation, type SupportedLanguage, type WrittenImplementation } from "../schema/entry.ts";
 import { vectorsFileSchema, type VectorsFile } from "../schema/vectors.ts";
@@ -25,6 +26,8 @@ function validateEntry(loaded: LoadedEntry): Problem[] {
   if (entry.id !== folderId) {
     problems.push(errorAt(folderId, `frontmatter id "${entry.id}" does not match folder path "${folderId}"`));
   }
+
+  problems.push(...findPlaceholders(loaded));
 
   const highestChangelogVersion = highestSemanticVersion(Object.keys(entry.changelog));
   if (entry.changelog[entry.version] === undefined) {
@@ -140,11 +143,21 @@ function validateVectors(loaded: LoadedEntry): Problem[] {
     problems.push(errorAt(entry.id, `${vectorsFileName} version ${vectors.version} does not match entry version ${entry.version}`));
   }
   for (const vectorCase of vectors.cases) {
+    if (vectorCase.name.startsWith(placeholderPrefix)) {
+      problems.push(errorAt(entry.id, `vector case "${vectorCase.name}" is still a ${placeholderPrefix} placeholder`));
+    }
     if (vectorCase.since !== undefined && compareSemanticVersions(vectorCase.since, entry.version) > 0) {
       problems.push(errorAt(entry.id, `vector case "${vectorCase.name}" has since ${vectorCase.since}, newer than entry version ${entry.version}`));
     }
   }
   return problems;
+}
+
+/** Rejects scaffold placeholders so an unfinished `agua propose` entry cannot be merged. */
+function findPlaceholders({ entry, readmeBody }: LoadedEntry): Problem[] {
+  const discoveryText = [entry.summary, ...entry.useWhen, ...entry.notFor, ...entry.aliases, ...Object.values(entry.changelog)];
+  const hasPlaceholder = discoveryText.some((text) => text.startsWith(placeholderPrefix)) || new RegExp(`^${placeholderPrefix}\\b`, "m").test(readmeBody);
+  return hasPlaceholder ? [errorAt(entry.id, `README still contains ${placeholderPrefix} placeholders; fill them in`)] : [];
 }
 
 /** Warns when two entries claim the same alias, which usually means a near-duplicate. */
