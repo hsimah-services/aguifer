@@ -4,3 +4,4 @@ dist/
 coverage/
 .phpunit.cache/
 .phpunit.result.cache
+ui/src/generated/

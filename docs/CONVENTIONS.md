@@ -40,7 +40,9 @@ Otherwise code is self-documenting: clear, verbose names.
                "input": { "argumentName": "value" }, "expected": "value" } ] }
 ```
 
-- `input` is an object of named arguments. Use `expected`, or `expectedError` (an error category name) instead.
+- `input` is an object of named arguments; the entry's `parameters` frontmatter lists their names in call order
+  (required when vectors exist), and an implementation may set `entrypoint` if the callable is not the camelCased
+  slug. Use `expected`, or `expectedError` (an error category name) instead.
 - `skip: [{ "language": "php", "reason": "..." }]` excludes a case for a language, with a reason.
 - Every runner also asserts that inputs are not mutated, where that is meaningful.
 - Load the file with `JSON.parse` / `json_decode`, **not** a bundler JSON import: an own `__proto__` key must stay data.
@@ -56,6 +58,13 @@ Add new tags here before using them, and implement them in every language's adap
 
 Runners: TypeScript uses vitest `it.each`; PHP a PHPUnit `#[DataProvider]`; C# xUnit `MemberData`; Hack hacktest data
 providers. Idiomatic per-language tests go on top of the vectors.
+
+## UI extras
+
+- `demo.tsx` in an entry folder (default-export React component) appears as a Demo tab. It is for the UI only and is
+  not part of the snippet. Use the shared classes `button`, `muted`, `small`, `demo-row`.
+- The UI runs the TypeScript implementation against `vectors.json` in the browser, calling `entrypoint` with
+  `parameters` in order. Other languages' results come from `agua test` / CI.
 
 ## Performance claims
 

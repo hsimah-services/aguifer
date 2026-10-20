@@ -38,6 +38,14 @@
         "minLength": 1
       }
     },
+    "parameters": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "requires": {
       "default": {},
       "type": "object",
@@ -106,6 +114,10 @@
                 "pattern": "^\\d+\\.\\d+\\.\\d+$"
               },
               "bench": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entrypoint": {
                 "type": "string",
                 "minLength": 1
               }

@@ -3,6 +3,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { renderGeneratedFiles } from "../core/generated.ts";
 import { loadEntries } from "../core/loader.ts";
+import { renderUiData, uiDataRelativePath } from "../core/ui-data.ts";
 import { formatProblem, hasErrors } from "../core/problem.ts";
 import { resolveRepositoryRoot } from "../core/repository.ts";
 import { validateEntries } from "../core/validate.ts";
@@ -10,7 +11,7 @@ import { validateEntries } from "../core/validate.ts";
 export const buildUsage = `agua build [--check]
 
 Validates every entry (frontmatter schema, files, @snippet tags, vectors), then regenerates
-INDEX.md and schema/*.json. With --check, writes nothing and fails if generated files are stale.`;
+INDEX.md, schema/*.json and the UI data (ui/src/generated, gitignored). With --check, writes nothing and fails if generated files are stale.`;
 
 export function runBuild(argumentList: string[]): number {
   const { values } = parseArgs({ args: argumentList, options: { check: { type: "boolean", default: false } } });
@@ -46,6 +47,11 @@ export function runBuild(argumentList: string[]): number {
     mkdirSync(path.dirname(absolutePath), { recursive: true });
     writeFileSync(absolutePath, contents);
   }
-  console.log(`Built ${entries.length} entries: ${generatedFiles.map((file) => file.relativePath).join(", ")}`);
+  // UI data embeds sources and READMEs, so it is gitignored and not part of --check; the UI build regenerates it.
+  const uiDataPath = path.join(repositoryRoot, uiDataRelativePath);
+  mkdirSync(path.dirname(uiDataPath), { recursive: true });
+  writeFileSync(uiDataPath, renderUiData(entries));
+
+  console.log(`Built ${entries.length} entries: ${[...generatedFiles.map((file) => file.relativePath), uiDataRelativePath].join(", ")}`);
   return 0;
 }

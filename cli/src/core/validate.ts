@@ -142,7 +142,14 @@ function validateVectors(loaded: LoadedEntry): Problem[] {
   if (vectors.version !== entry.version) {
     problems.push(errorAt(entry.id, `${vectorsFileName} version ${vectors.version} does not match entry version ${entry.version}`));
   }
+  if (entry.parameters === undefined) {
+    problems.push(errorAt(entry.id, "entries with vectors need `parameters` (vector input names in call order)"));
+  }
   for (const vectorCase of vectors.cases) {
+    const unknownArguments = Object.keys(vectorCase.input).filter((name) => !(entry.parameters ?? []).includes(name));
+    if (entry.parameters !== undefined && unknownArguments.length > 0) {
+      problems.push(errorAt(entry.id, `vector case "${vectorCase.name}" passes ${unknownArguments.join(", ")}, which is not in \`parameters\``));
+    }
     if (vectorCase.name.startsWith(placeholderPrefix)) {
       problems.push(errorAt(entry.id, `vector case "${vectorCase.name}" is still a ${placeholderPrefix} placeholder`));
     }

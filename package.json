@@ -15,9 +15,15 @@
     "build": "node cli/bin/agua.js build",
     "build:check": "node cli/bin/agua.js build --check",
     "typecheck": "tsc",
-    "test": "vitest run"
+    "test": "node cli/bin/agua.js build && vitest run",
+    "ui:dev": "node cli/bin/agua.js build && vite --config ui/vite.config.ts",
+    "ui:build": "node cli/bin/agua.js build && vite build --config ui/vite.config.ts",
+    "ui:preview": "vite preview --config ui/vite.config.ts"
   },
   "dependencies": {
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.5.0",
     "yaml": "^2.8.0",
     "zod": "^4.0.0"
   },
@@ -25,10 +31,13 @@
     "@testing-library/react": "^16.3.0",
     "@types/node": "^24.0.0",
     "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^5.2.0",
     "jsdom": "^26.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^5.9.0",
+    "vite": "^7.3.7",
     "vitest": "^3.2.0"
   }
 }

@@ -12,6 +12,7 @@ notFor:
   - removing array elements by index
   - removing by predicate or by value
 aliases: [omit, without-keys, omit-keys, except]
+parameters: [collection, keys]
 requires:
   php: ">=8.1"
 portableTo: [typescript, php, hack, csharp]

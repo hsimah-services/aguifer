@@ -25,6 +25,10 @@ agua ports                     # porting work queue: missing and stale implement
 agua build                     # validate entries, regenerate INDEX.md and schema/
 ```
 
+For you (not agents): `npm run ui:dev` serves the browsable UI; `npm run ui:build` writes a static site to `ui/dist`.
+It searches with the same ranking as `agua search`, shows every language's source, runs each entry's shared vectors
+against the real TypeScript source in the browser, and hosts optional interactive demos (`demo.tsx` in an entry).
+
 Agents: read [`INDEX.md`](INDEX.md) (small enough to load whole) or use `agua search`. The skills in
 [`skills/`](skills) tell agents when and how.
 
@@ -33,6 +37,7 @@ Agents: read [`INDEX.md`](INDEX.md) (small enough to load whole) or use `agua se
 | Path | What |
 | --- | --- |
 | `entries/<category>/<slug>/` | one concept: README frontmatter, `vectors.json`, per-language code and tests |
+| `ui/` | the Vite + React UI, generated from entries (`ui/src/generated/` is gitignored) |
 | `cli/` | the `agua` CLI (TypeScript, runs directly on Node >= 24) |
 | `runners/` | per-language test commands used by `agua test` |
 | `skills/` | agent skills: `find-before-building`, `propose-snippet` |
@@ -43,4 +48,4 @@ Agents: read [`INDEX.md`](INDEX.md) (small enough to load whole) or use `agua se
 ## Status
 
 Built: every `agua` command (`search`, `show`, `add`, `outdated`, `propose`, `test`, `ports`, `build`), both skills,
-two seed entries. Planned: the Vite UI.
+two seed entries, and the UI. Planned: surfacing CI results for non-TypeScript languages in the UI.

@@ -21,6 +21,8 @@ export const writtenImplementationSchema = z.strictObject({
   conformsTo: semanticVersion,
   /** Benchmark file, required when the entry makes `performance` claims. */
   bench: nonEmptyText.optional(),
+  /** What the vectors call: an exported function (TypeScript) or `Class::method` (PHP). Defaults to camelCase of the slug. */
+  entrypoint: nonEmptyText.optional(),
 });
 
 /** A language that already has an equivalent, so no wrapper is written. */
@@ -40,6 +42,8 @@ export const entrySchema = z
     useWhen: z.array(nonEmptyText).min(1),
     notFor: z.array(nonEmptyText).default([]),
     aliases: z.array(nonEmptyText).default([]),
+    /** Names of the vector `input` arguments, in call order. Required when the entry has `vectors.json`. */
+    parameters: z.array(nonEmptyText).min(1).optional(),
     /** Runtime constraints, e.g. `{ react: ">=18" }`. */
     requires: z.record(z.string(), nonEmptyText).default({}),
     /** Languages this concept may be ported to (includes languages already implemented). */

@@ -13,7 +13,7 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
-  "include": ["cli/**/*.ts", "entries/**/*.ts", "entries/**/*.tsx", "vitest.config.ts"]
+  "include": ["cli/**/*.ts", "entries/**/*.ts", "entries/**/*.tsx", "ui/**/*.ts", "ui/**/*.tsx", "vitest.config.ts"]
 }
