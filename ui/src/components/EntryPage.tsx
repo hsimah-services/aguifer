@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { isNativeImplementation, type SupportedLanguage } from "../../../cli/src/schema/entry.ts";
 import type { UiEntry } from "../../../cli/src/core/ui-data.ts";
+import { findPlaygroundSnippet } from "../playground/example.ts";
 import { entryHref } from "../router.ts";
 import { PortBadge } from "./Badges.tsx";
 import { CodeBlock } from "./CodeBlock.tsx";
@@ -11,22 +12,26 @@ import { DemoPanel } from "./DemoPanel.tsx";
 import { SpecPanel } from "./SpecPanel.tsx";
 import { Tabs, type TabDefinition } from "./Tabs.tsx";
 
-type TabId = "overview" | "code" | "spec" | "demo" | "history";
+const PlaygroundPanel = lazy(() => import("./PlaygroundPanel.tsx"));
+
+type TabId = "overview" | "code" | "spec" | "playground" | "demo" | "history";
 
 const codeLanguageByImplementationLanguage = (language: string, file: string): string => (file.endsWith(".tsx") ? "tsx" : language);
 
 export function EntryPage({ uiEntry, requestedTab }: { uiEntry: UiEntry; requestedTab: string | undefined }) {
   const { entry } = uiEntry;
+  const playgroundSnippet = useMemo(() => findPlaygroundSnippet(uiEntry), [uiEntry]);
 
   const tabs = useMemo<TabDefinition<TabId>[]>(
     () => [
       { id: "overview", label: "Overview" },
       { id: "code", label: "Code" },
       { id: "spec", label: uiEntry.vectors === undefined ? "Tests" : "Spec" },
+      ...(playgroundSnippet === undefined ? [] : [{ id: "playground" as const, label: "Playground" }]),
       ...(uiEntry.demoPath === undefined ? [] : [{ id: "demo" as const, label: "Demo" }]),
       { id: "history", label: "Changelog" },
     ],
-    [uiEntry],
+    [uiEntry, playgroundSnippet],
   );
   const activeTab = tabs.find((tab) => tab.id === requestedTab)?.id ?? "overview";
 
@@ -44,6 +49,11 @@ export function EntryPage({ uiEntry, requestedTab }: { uiEntry: UiEntry; request
         {activeTab === "overview" && <Overview uiEntry={uiEntry} />}
         {activeTab === "code" && <CodePanel uiEntry={uiEntry} />}
         {activeTab === "spec" && <SpecPanel uiEntry={uiEntry} />}
+        {activeTab === "playground" && playgroundSnippet !== undefined && (
+          <Suspense fallback={<p className="muted">Loading playground…</p>}>
+            <PlaygroundPanel entryId={entry.id} snippet={playgroundSnippet} />
+          </Suspense>
+        )}
         {activeTab === "demo" && uiEntry.demoPath !== undefined && <DemoPanel demoPath={uiEntry.demoPath} />}
         {activeTab === "history" && <Changelog uiEntry={uiEntry} />}
       </div>

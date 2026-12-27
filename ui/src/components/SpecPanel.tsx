@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
-import { toCamelCase } from "../../../cli/src/core/scaffold.ts";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { UiEntry } from "../../../cli/src/core/ui-data.ts";
+import { findTypescriptImplementation } from "../implementation.ts";
 import { runVectorCases, type CaseOutcome } from "../spec.ts";
+import { RecordedResults } from "./RecordedResults.tsx";
 
 // Lazy: each implementation is only fetched when its spec is opened. Tests and demos are excluded.
 const implementationModules = import.meta.glob<Record<string, unknown>>(["../../../entries/*/*/typescript/*.ts", "!../../../entries/**/*.test.ts"]);
@@ -10,13 +11,13 @@ const statusLabels: Record<CaseOutcome["status"], string> = { pass: "pass", fail
 
 export function SpecPanel({ uiEntry }: { uiEntry: UiEntry }) {
   const { entry, vectors } = uiEntry;
-  const typescript = entry.implementations.typescript;
+  const typescript = useMemo(() => findTypescriptImplementation(entry), [entry]);
   const [outcomes, setOutcomes] = useState<CaseOutcome[] | undefined>();
   const [loadError, setLoadError] = useState<string | undefined>();
 
   const run = useCallback(async () => {
     setLoadError(undefined);
-    if (vectors === undefined || entry.parameters === undefined || typescript === undefined || "native" in typescript) {
+    if (vectors === undefined || entry.parameters === undefined || typescript === undefined) {
       return;
     }
     const loadModule = implementationModules[`../../../entries/${entry.id}/${typescript.file}`];
@@ -26,7 +27,7 @@ export function SpecPanel({ uiEntry }: { uiEntry: UiEntry }) {
     }
     try {
       const module = await loadModule();
-      const entrypoint = typescript.entrypoint ?? toCamelCase(entry.id.split("/")[1] ?? "");
+      const { entrypoint } = typescript;
       const callable = module[entrypoint];
       if (typeof callable !== "function") {
         setLoadError(`${typescript.file} does not export a function named ${entrypoint}.`);
@@ -43,7 +44,12 @@ export function SpecPanel({ uiEntry }: { uiEntry: UiEntry }) {
   }, [run]);
 
   if (vectors === undefined) {
-    return <p className="empty">This entry has no shared vectors. Its behaviour is covered by idiomatic tests only (see the Code tab).</p>;
+    return (
+      <div>
+        <RecordedResults entryId={entry.id} />
+        <p className="empty">This entry has no shared vectors. Its behaviour is covered by idiomatic tests only (see the Code tab).</p>
+      </div>
+    );
   }
 
   const passed = outcomes?.filter((outcome) => outcome.status === "pass").length ?? 0;
@@ -51,6 +57,9 @@ export function SpecPanel({ uiEntry }: { uiEntry: UiEntry }) {
 
   return (
     <div>
+      <RecordedResults entryId={entry.id} />
+
+      <h2>Shared vectors, live</h2>
       <p>
         Shared vectors for contract <strong>v{vectors.version}</strong>. Call order: <code>{entry.parameters?.join(", ")}</code>.
         Every language's tests load the same file.

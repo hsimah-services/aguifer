@@ -5,7 +5,7 @@ import { splitFrontmatter } from "./frontmatter.ts";
 import { renderGeneratedFiles } from "./generated.ts";
 import { loadEntries } from "./loader.ts";
 import { hasErrors } from "./problem.ts";
-import { searchEntries, stemToken } from "./search.ts";
+import { searchEntries, stemToken, tokenizeToStems } from "./search.ts";
 import { validateEntries } from "./validate.ts";
 import { compareSemanticVersions } from "./version.ts";
 import { entrySchema } from "../schema/entry.ts";
@@ -80,6 +80,14 @@ describe("helpers", () => {
   });
 });
 
+describe("tokenizeToStems", () => {
+  it("splits camelCase, PascalCase and acronyms into words", () => {
+    expect(tokenizeToStems("useBoolean")).toEqual(tokenizeToStems("use boolean"));
+    expect(tokenizeToStems("RemoveByKey")).toEqual(tokenizeToStems("remove by key"));
+    expect(tokenizeToStems("parseJSONText")).toEqual(tokenizeToStems("parse json text"));
+  });
+});
+
 describe("the real repository", () => {
   const { entries, problems: loadProblems } = loadEntries(repositoryRoot);
 
@@ -97,6 +105,11 @@ describe("the real repository", () => {
 
   it("finds use-boolean for the useToggle near-duplicate", () => {
     expect(searchEntries(entries, "useToggle")[0]?.id).toBe("react/use-boolean");
+  });
+
+  it("finds entries by function name", () => {
+    expect(searchEntries(entries, "removeByKey")[0]?.id).toBe("collections/remove-by-key");
+    expect(searchEntries(entries, "useBoolean")[0]?.id).toBe("react/use-boolean");
   });
 
   it("returns nothing for unrelated queries", () => {
