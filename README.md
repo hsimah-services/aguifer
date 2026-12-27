@@ -9,7 +9,9 @@ It is not a package anyone depends on. Agents look up a solved problem and copy 
 codebase instead of inventing a variant. The value is consistency and one set of standards, especially for things
 agents get subtly wrong: memoization, cleanup, edge cases, escaping, accessibility.
 
-aguifer holds code you paste *into* other code. Standalone runnable apps live in Artichive.
+aguifer is built on top of **Artechive** as its coding artefact extension: Artechive hosts the library of artefacts, and
+aguifer adds the snippets, served beside it at `/agua/`. aguifer holds code you paste *into* other code; standalone
+runnable apps are artefacts in Artechive itself. The `agua` CLI and the UI also work without Artechive.
 
 ## Use
 
@@ -30,6 +32,8 @@ It searches with the same ranking as `agua search`, shows every language's sourc
 against the real TypeScript source in the browser, and hosts optional interactive demos (`demo.tsx` in an entry).
 
 ## Artechive extension
+
+This is how aguifer reaches people: Artechive installs a prebuilt folder and serves it.
 
 `npm run extension:build` packages the UI as an Artechive extension in `dist/extension/`: the static site, a manifest
 (`extension.json`) and the results of the test run it just did (`test-results.json`). It needs a clean working tree,

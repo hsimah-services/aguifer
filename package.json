@@ -2,7 +2,7 @@
   "name": "aguifer",
   "version": "0.1.0",
   "private": true,
-  "description": "Reference library of reusable, solved code snippets for AI agents. CLI: agua.",
+  "description": "Reference library of reusable, solved code snippets for AI agents, built as a coding artefact extension to Artechive. CLI: agua.",
   "type": "module",
   "bin": {
     "agua": "./cli/bin/agua.js"

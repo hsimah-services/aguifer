@@ -1,5 +1,8 @@
 # Conventions
 
+aguifer is Artechive's coding artefact extension. Snippets and their tests live here; the standalone, runnable
+artefacts live in Artechive. The product names are spelled **aguifer** and **Artechive**.
+
 ## Entries
 
 One concept per folder: `entries/<category>/<slug>/`. The id is the path (`collections/remove-by-key`) and must equal
