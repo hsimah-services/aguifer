@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["cli/**/*.ts", "entries/**/*.ts", "entries/**/*.tsx", "ui/**/*.ts", "ui/**/*.tsx", "vitest.config.ts"]
+  "include": ["cli/**/*.ts", "entries/**/*.ts", "entries/**/*.tsx", "ui/**/*.ts", "ui/**/*.tsx", "extension/**/*.ts", "vitest.config.ts"]
 }

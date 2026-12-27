@@ -36,8 +36,13 @@ export function stemToken(token: string): string {
   return token;
 }
 
+/** Separates the words of identifiers, so `removeByKey` and `parseJSONText` match entries written as phrases. */
+function splitCamelCase(text: string): string {
+  return text.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
+}
+
 export function tokenizeToStems(text: string): string[] {
-  return text
+  return splitCamelCase(text)
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter((token) => token !== "" && !stopWords.has(token))

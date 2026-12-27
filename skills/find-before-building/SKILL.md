@@ -36,4 +36,4 @@ unrelated things.
 
 ## Not for
 
-Standalone runnable apps (those belong in Artichive) and code specific to one project.
+Standalone runnable apps (those belong in Artechive, which aguifer extends) and code specific to one project.

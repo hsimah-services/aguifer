@@ -1,5 +1,8 @@
 # Conventions
 
+aguifer is Artechive's coding artefact extension. Snippets and their tests live here; the standalone, runnable
+artefacts live in Artechive. The product names are spelled **aguifer** and **Artechive**.
+
 ## Entries
 
 One concept per folder: `entries/<category>/<slug>/`. The id is the path (`collections/remove-by-key`) and must equal
@@ -66,6 +69,19 @@ providers. Idiomatic per-language tests go on top of the vectors.
 - The UI runs the TypeScript implementation against `vectors.json` in the browser, calling `entrypoint` with
   `parameters` in order. Other languages' results come from `agua test` / CI.
 
+- An entry with `vectors.json` and a written TypeScript implementation appears with a Playground tab. Its example calls
+  the entrypoint with the first case whose arguments are plain JSON, so put a simple, typical case first.
+- Playground code runs in a Worker inside an `<iframe sandbox="allow-scripts">`. Never add `allow-same-origin`, and
+  never run code before someone presses Run.
+- The UI must work at any path under Artechive's Content Security Policy: relative links to its own files, nothing from
+  other hosts, no `eval`, `new Function` or WebAssembly. Prefix `localStorage` keys with `aguifer:`.
+
+## Recorded test results
+
+`npm run extension:build` writes `test-results.json` (schema: `cli/src/schema/test-results.ts`) from vitest's JSON
+report, with one result per entry and language. The Spec or Tests tab shows it; without the file it says
+"No recorded test run".
+
 ## Performance claims
 
 Words like "efficient" or "fast" in an entry need a benchmark per language, listed under `performance` in the
@@ -74,5 +90,5 @@ frontmatter with a `bench` file per implementation. `agua build` fails otherwise
 ## Tooling
 
 - `npm install && npm link` once puts `agua` on PATH. Node >= 24 (the CLI runs TypeScript directly).
-- `npm test` (vitest), `npm run typecheck`, `agua build [--check]`.
+- `npm test` (vitest), `npm run typecheck`, `agua build [--check]`, `npm run extension:build`.
 - PHP: `composer install && vendor/bin/phpunit`.

@@ -18,7 +18,8 @@ change is a proposal for review. (The library is `aguifer` with a g, CLI `agua`,
    A near-duplicate (`useToggle` vs the existing `react/use-boolean`) should be an alias, a note, or a version bump
    on the existing entry, not a second entry. State in the proposal which existing entries you checked and why
    this is distinct.
-2. **Check scope.** aguifer holds code you paste *into* other code. A standalone runnable app belongs in Artichive.
+2. **Check scope.** aguifer holds code you paste *into* other code. A standalone runnable app belongs in
+   Artechive, the tool aguifer extends.
    Prefer problems agents get subtly wrong; skip trivia a one-liner covers.
 
 ## Making the proposal

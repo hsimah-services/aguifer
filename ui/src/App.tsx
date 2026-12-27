@@ -3,7 +3,7 @@ import { EntryPage } from "./components/EntryPage.tsx";
 import { findEntry } from "./data.ts";
 import { useRoute } from "./router.ts";
 
-export function App({ logoUrl }: { logoUrl: string }) {
+export function App({ logoUrl, libraryUrl }: { logoUrl: string; libraryUrl?: string }) {
   const route = useRoute();
   const uiEntry = route.kind === "entry" ? findEntry(route.entryId) : undefined;
 
@@ -15,6 +15,7 @@ export function App({ logoUrl }: { logoUrl: string }) {
           <span className="brand-name">aguifer</span>
         </a>
         <span className="tagline">Solved snippets, drawn from a deep well. CLI: <code>agua</code></span>
+        {libraryUrl !== undefined && <a href={libraryUrl} className="library-link">Library</a>}
       </header>
       <main className="page">
         {route.kind === "home" ? (

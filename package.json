@@ -1,8 +1,8 @@
 {
   "name": "aguifer",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "description": "Reference library of reusable, solved code snippets for AI agents. CLI: agua.",
+  "description": "Reference library of reusable, solved code snippets for AI agents, built as a coding artefact extension to Artechive. CLI: agua.",
   "type": "module",
   "bin": {
     "agua": "./cli/bin/agua.js"
@@ -18,12 +18,15 @@
     "test": "node cli/bin/agua.js build && vitest run",
     "ui:dev": "node cli/bin/agua.js build && vite --config ui/vite.config.ts",
     "ui:build": "node cli/bin/agua.js build && vite build --config ui/vite.config.ts",
-    "ui:preview": "vite preview --config ui/vite.config.ts"
+    "ui:preview": "vite preview --config ui/vite.config.ts",
+    "extension:build": "node extension/build.ts",
+    "extension:serve": "node extension/serve.ts"
   },
   "dependencies": {
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "shiki": "^4.5.0",
+    "sucrase": "^3.35.1",
     "yaml": "^2.8.0",
     "zod": "^4.0.0"
   },
